@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Luxury Fleet for San Francisco Transportation",
   description:
-    "Explore the All Black Limo SF fleet: Cadillac Escalade ESV, Audi A6, Cadillac LYRIQ, premium SUVs, Mercedes-Benz S-Class, Sprinters, minibuses, and buses.",
+    "Explore the All Black Limo SF fleet: Cadillac Escalade ESV, premium SUVs, Mercedes-Benz S-Class, Sprinters, minibuses, and buses.",
   keywords: [
     "San Francisco limo fleet",
     "Cadillac Escalade ESV chauffeur",

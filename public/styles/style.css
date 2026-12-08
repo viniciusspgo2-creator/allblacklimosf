@@ -3712,6 +3712,13 @@ html.reveal-ready [data-reveal-delay="3"] { transition-delay: 270ms; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.vehicle-picker__note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: 0;
+}
 .vehicle-picker__option .vehicle-picker__check {
   position: absolute;
   top: 12px;

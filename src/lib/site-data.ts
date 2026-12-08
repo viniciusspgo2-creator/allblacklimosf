@@ -384,6 +384,50 @@ export const fleet: FleetVehicle[] = [
   },
 ];
 
+export type BookingVehicleOption = {
+  name: string;
+  passengers: string;
+  note?: string;
+};
+
+/**
+ * Vehicle options for the booking form (Step 3 — Ride preferences).
+ * Deliberately separate from `fleet`: the fleet section on the home page
+ * and /fleet still lists the individual models (Yukon, Suburban,
+ * Navigator...), while the booking form offers categories, so a client
+ * books a category instead of a specific model that may not be available.
+ * Order follows the client's 2026-12-02 illustration; "Recommend"
+ * (best fit auto-selected) is rendered separately by the wizard.
+ */
+export const bookingVehicleOptions: BookingVehicleOption[] = [
+  { name: "Cadillac Escalade ESV", passengers: "Up to 6" },
+  {
+    name: "Standard SUV",
+    passengers: "Up to 6",
+    note: "Yukon, Suburban or Navigator",
+  },
+  { name: "Standard Sedan", passengers: "Up to 3" },
+  { name: "Mercedes-Benz S-Class", passengers: "Up to 2" },
+  { name: "Executive Sprinter", passengers: "Up to 12" },
+  { name: "Minibus — 23 Passengers", passengers: "Up to 23" },
+  { name: "Bus — 55 Passengers", passengers: "Up to 55" },
+  { name: "Bus — 35 Passengers", passengers: "Up to 35" },
+  { name: "Electric Sedan", passengers: "Up to 3" },
+];
+
+/**
+ * Fleet cards link to /book-now?vehicle=<model name>. Map retired model
+ * names to their booking category so the right option stays preselected.
+ */
+export const bookingVehicleByModel: Record<string, string> = {
+  "GMC Yukon": "Standard SUV",
+  "Chevrolet Suburban": "Standard SUV",
+  "Lincoln Navigator": "Standard SUV",
+  "Audi A6": "Standard Sedan",
+  "Cadillac LYRIQ": "Electric Sedan",
+  "Cadillac Lyriq": "Electric Sedan",
+};
+
 export const homeFaq: Array<[string, string]> = [
   [
     "How do I request a ride?",

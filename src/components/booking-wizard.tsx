@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { site, services as serviceMap, fleet } from "@/lib/site-data";
+import { site, services as serviceMap, bookingVehicleOptions, bookingVehicleByModel } from "@/lib/site-data";
 import { AddressAutocomplete } from "@/components/address-autocomplete";
 import { TimePicker } from "@/components/time-picker";
 import { DatePicker } from "@/components/date-picker";
@@ -54,7 +54,17 @@ const serviceList = Object.values(serviceMap);
 export function BookingWizard() {
   const search = useSearchParams();
   const preselectedService = search.get("service") || "";
-  const preselectedVehicle = search.get("vehicle") || "";
+  // A fleet card may pass a retired model name (?vehicle=GMC Yukon);
+  // map it to its booking category, and ignore unknown values so the
+  // form falls back to "Recommend the best fit".
+  const preselectedVehicleParam = search.get("vehicle") || "";
+  const preselectedVehicleCandidate =
+    bookingVehicleByModel[preselectedVehicleParam] ?? preselectedVehicleParam;
+  const preselectedVehicle = bookingVehicleOptions.some(
+    (v) => v.name === preselectedVehicleCandidate
+  )
+    ? preselectedVehicleCandidate
+    : "";
 
   const [step, setStep] = useState<Step>(1);
   const [direction, setDirection] = useState<"forward" | "backward">("forward");
@@ -557,7 +567,7 @@ export function BookingWizard() {
                         <strong>Recommend</strong>
                         <small>Best fit auto-selected</small>
                       </button>
-                      {fleet.map((v) => (
+                      {bookingVehicleOptions.map((v) => (
                         <button
                           key={v.name}
                           type="button"
@@ -567,6 +577,7 @@ export function BookingWizard() {
                           <span className="vehicle-picker__check"><i className="fa-solid fa-check" /></span>
                           <strong>{v.name}</strong>
                           <small>{v.passengers}</small>
+                          {v.note && <span className="vehicle-picker__note">{v.note}</span>}
                         </button>
                       ))}
                     </div>

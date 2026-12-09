@@ -187,8 +187,12 @@ function buildLabel(props: Record<string, string | undefined>): { primary: strin
   // exact address "333 Post Street" was shown as just "Post Street".
   const primary = name || streetAddress || city || "Location";
 
+  // When the place name IS the street ("Market Street"), repeating it in
+  // the secondary line showed "Market Street, Market Street, ..." — skip
+  // the street there when it duplicates the name.
+  const streetDuplicated = !!name && !!streetAddress && name.toLowerCase() === streetAddress.toLowerCase();
   let secondary = "";
-  if (name && streetAddress) {
+  if (name && streetAddress && !streetDuplicated) {
     secondary = [streetAddress, city, state, postcode].filter(Boolean).join(", ");
   } else if (name) {
     secondary = [city, state, postcode].filter(Boolean).join(", ");
@@ -271,8 +275,18 @@ export function AddressAutocomplete({ id, placeholder, value, onSelect, variant 
           ...landmarkMatches,
           ...list.filter((s) => !localNames.has(s.primary.toLowerCase())),
         ];
-        setItems(merged);
-        setOpen(merged.length > 0);
+        // Dedupe identical labels: one street can come back as several
+        // OSM segments with the same displayed text (Market Street showed
+        // the same line 3x for ZIP 94143 and 2x for 94114).
+        const seenLabels = new Set<string>();
+        const deduped = merged.filter((s) => {
+          const key = s.label.toLowerCase();
+          if (seenLabels.has(key)) return false;
+          seenLabels.add(key);
+          return true;
+        });
+        setItems(deduped);
+        setOpen(deduped.length > 0);
         setActive(-1);
       } catch {
         // Photon failed: still show the local airport and landmark matches.

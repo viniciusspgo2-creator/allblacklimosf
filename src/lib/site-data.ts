@@ -406,7 +406,7 @@ export const bookingVehicleOptions: BookingVehicleOption[] = [
     passengers: "Up to 6",
     note: "Yukon, Suburban or Navigator",
   },
-  { name: "Standard Sedan", passengers: "Up to 3" },
+  { name: "Standard Sedan", passengers: "Up to 2" },
   { name: "Mercedes-Benz S-Class", passengers: "Up to 2" },
   { name: "Executive Sprinter", passengers: "Up to 12" },
   { name: "Minibus — 23 Passengers", passengers: "Up to 23" },

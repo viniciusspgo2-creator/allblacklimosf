@@ -240,7 +240,11 @@ export function AddressAutocomplete({ id, placeholder, value, onSelect, variant 
       const airportMatches = matchAirports(q);
       const landmarkMatches = matchLandmarks(q);
       try {
-        const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(4000) });
+        // 8s: the server proxy may take up to ~5.5s when it falls back
+        // from Nominatim to Photon. The old 4s timeout killed every
+        // street search (Photon answers in ~5s), so only the local
+        // airport/landmark matches ever showed up.
+        const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(8000) });
         const data = await res.json();
         const features: Array<{ properties?: Record<string, string | undefined>; geometry?: { coordinates?: [number, number] } }> =
           Array.isArray(data?.features) ? data.features : [];
